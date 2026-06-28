@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeCare Hospital – Smart Hospital Information &amp; Assistance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --primary-blue-light: #3399FF;
+            --secondary-teal: #00A896;
+            --accent-green: #2ECC71;
+            --emergency-red: #E74C3C;
+            --emergency-red-dark: #C0392B;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --bg-dark: #1A202C;
+            --text-primary: #1A202C;
+            --text-secondary: #64748B;
+            --text-light: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition-fast: 200ms ease;
+            --transition-normal: 300ms ease;
+            --transition-slow: 400ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all var(--transition-normal);
+        }
+
+        .navbar.scrolled {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-md);
+            padding: 12px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .nav-logo-text span {
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-emergency-btn {
+            background: linear-gradient(135deg, var(--emergency-red), var(--emergency-red-dark));
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition-fast);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .nav-emergency-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-white);
+            z-index: 999;
+            padding: 80px 24px 24px;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .mobile-nav a {
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0f4f1 50%, #f0f9f6 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.08) 0%, transparent 60%);
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 168, 150, 0.06) 0%, transparent 50%);
+            animation: pulse-glow 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            color: white;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary-blue);
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--primary-blue);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .hero-stat-card {
+            background: var(--bg-white);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .hero-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+
+        .hero-stat-icon.blue { background: rgba(0, 102, 204, 0.1); color: var(--primary-blue); }
+        .hero-stat-icon.teal { background: rgba(0, 168, 150, 0.1); color: var(--secondary-teal); }
+        .hero-stat-icon.green { background: rgba(46, 204, 113, 0.1); color: var(--accent-green); }
+        .hero-stat-icon.red { background: rgba(231, 76, 60, 0.1); color: var(--emergency-red); }
+
+        .hero-stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 168, 150, 0.1));
+            color: var(--primary-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            background: var(--bg-white);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--bg-white);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+        }
+
+        .filter-tab:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .filter-tab.active {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .doctor-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-normal);
+            text-align: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .doctor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .doctor-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-blue);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .doctor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .doctor-info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .doctor-btn {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--primary-blue);
+            background: transparent;
+            color: var(--primary-blue);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .doctor-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Nurses Section */
+        .nurses-section {
+            background: linear-gradient(135deg, #f0f7ff 0%, #f0f9f6 100%);
+        }
+
+        .nurses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .nurse-card {
+            background: var(--bg-white);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .nurse-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nurse-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nurse-card h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .nurse-dept {
+            color: var(--secondary-teal);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .nurse-info {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .shift-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .shift-morning { background: #FEF3C7; color: #D97706; }
+        .shift-evening { background: #DBEAFE; color: #2563EB; }
+        .shift-night { background: #E0E7FF; color: #4F46E5; }
+
+        /* Disease Info Section */
+        .disease-section {
+            background: var(--bg-white);
+        }
+
+        .disease-disclaimer {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), rgba(0, 168, 150, 0.05));
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .disclaimer-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .disclaimer-text h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .disclaimer-text p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .disease-card {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .disease-header {
+            padding: 20px 24px;
+            background: var(--bg-white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background var(--transition-fast);
+        }
+
+        .disease-header:hover {
+            background: var(--bg-light);
+        }
+
+        .disease-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .disease-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .disease-title h3 {
+            font-size: 1.1rem;
+        }
+
+        .disease-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .disease-card.active .disease-toggle {
+            background: var(--primary-blue);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .disease-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal);
+        }
+
+        .disease-card.active .disease-content {
+            max-height: 500px;
+        }
+
+        .disease-body {
+            padding: 24px;
+        }
+
+        .disease-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .disease-section-content {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        /* Smart Doctor Finder */
+        .finder-section {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f5f2 100%);
+        }
+
+        .finder-container {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .finder-step {
+            margin-bottom: 32px;
+        }
+
+        .finder-step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .symptoms-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .symptom-chip {
+            padding: 10px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--bg-white);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .symptom-chip:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 102, 204, 0.05);
+        }
+
+        .symptom-chip.selected {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .symptom-chip i {
+            font-size: 14px;
+        }
+
+        .finder-find-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--secondary-teal), var(--accent-green));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .finder-find-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 168, 150, 0.4);
+        }
+
+        .finder-results {
+            display: none;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .finder-results.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-specialist {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            color: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-specialist h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .result-specialist p {
+            opacity: 0.9;
+        }
+
+        .recommended-doctors {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .recommended-doctor {
+            background: var(--bg-light);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .rec-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .rec-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .rec-info p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #f0f7ff 0%, #f0f9f6 100%);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .emergency-banner {
+            background: linear-gradient(135deg, var(--emergency-red), var(--emergency-red-dark));
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            color: white;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .emergency-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .emergency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .emergency-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .emergency-banner p {
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .emergency-number {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .emergency-number i {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .contact-info {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 168, 150, 0.1));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .contact-item-text h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-item-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .contact-form-wrapper {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 60px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: var(--text-light);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-blue-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-credits {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .footer-credits strong {
+            color: var(--primary-blue-light);
+        }
+
+        .footer-disclaimer {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            max-width: 500px;
+            text-align: right;
+        }
+
+        /* Chatbot */
+        .chatbot-trigger {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 102, 204, 0.4);
+            z-index: 1000;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .chatbot-trigger:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-trigger::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            animation: chatbot-pulse 2s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes chatbot-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0; }
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 380px;
+            max-height: 500px;
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chatbot-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-header h4 {
+            font-size: 1rem;
+        }
+
+        .chatbot-header p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity var(--transition-fast);
+        }
+
+        .chatbot-close:hover {
+            opacity: 1;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .message.bot {
+            background: var(--bg-light);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: var(--primary-blue);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chatbot-quick {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-btn {
+            padding: 8px 14px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .quick-btn:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .chatbot-input {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .chatbot-send {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-blue);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .chatbot-send:hover {
+            background: var(--primary-blue-light);
+        }
+
+        /* Doctor Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 24px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            padding: 32px;
+            color: white;
+            text-align: center;
+        }
+
+        .modal-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .modal-header p {
+            opacity: 0.9;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        .modal-info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .modal-info-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+        }
+
+        .modal-info-text h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .modal-info-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-close {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-light);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background: var(--border-color);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                margin: 0 auto 32px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .doctors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .nurses-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nurses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .disease-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .recommended-doctors {
+                grid-template-columns: 1fr;
+            }
+
+            .finder-container {
+                padding: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-disclaimer {
+                text-align: center;
+            }
+
+            .chatbot-window {
+                width: calc(100% - 48px);
+                right: 0;
+                left: 24px;
+            }
+
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nurses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-tabs {
+                gap: 8px;
+            }
+
+            .filter-tab {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .emergency-banner h2 {
+                font-size: 1.75rem;
+            }
+
+            .emergency-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <div class="nav-logo-text">Life<span>Care</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#doctors" class="nav-link">Doctors</a>
+                <a href="#nurses" class="nav-link">Staff</a>
+                <a href="#diseases" class="nav-link">Health Info</a>
+                <a href="#finder" class="nav-link">Find Doctor</a>
+                
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#contact" class="nav-emergency-btn">
+                    <i class="fas fa-phone"></i>
+                    Emergency
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose" type="button" aria-label="Close menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#home">Home</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#nurses">Staff</a>
+        <a href="#diseases">Health Info</a>
+        <a href="#finder">Find Doctor</a>
+        
+        <a href="#contact">Contact</a>
+        <a href="#contact" style="color: var(--emergency-red); font-weight: 700;">
+            <i class="fas fa-phone"></i> Emergency Call
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-up">
+                    <h1>LifeCare Hospital</h1>
+                    <p>Advanced Care. Trusted Health. Smarter Assistance. Experience healthcare excellence with our smart information system designed to help you find the right care, right away.</p>
+                    <div class="hero-buttons">
+                        <a href="#doctors" class="btn-primary">
+                            <i class="fas fa-user-md"></i>
+                            Find Doctors
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            <i class="fas fa-phone-alt"></i>
+                            Emergency Contact
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-stats fade-up">
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-icon red">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h3>24/7</h3>
+                        <p>Emergency Services</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-icon blue">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>50+</h3>
+                        <p>Expert Doctors</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-icon teal">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <h3>120+</h3>
+                        <p>Medical Staff</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-icon green">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <h3>500+</h3>
+                        <p>Beds Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-badge">Our Services</span>
+                <h2>Comprehensive Healthcare Services</h2>
+                <p>From emergency care to specialized treatments, we provide a full spectrum of medical services under one roof.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Cardiac Care</h3>
+                    <p>State-of-the-art cardiac unit with advanced monitoring and treatment facilities for all heart conditions.</p>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Neurology</h3>
+                    <p>Expert neurological care with cutting-edge diagnostics and treatment for brain and spine conditions.</p>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Orthopedics</h3>
+                    <p>Comprehensive bone and joint care including sports medicine, joint replacements, and rehabilitation.</p>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Pediatrics</h3>
+                    <p>Gentle, specialized care for children from newborns to adolescents in a child-friendly environment.</p>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Surgery</h3>
+                    <p>Modern operating theaters with advanced surgical techniques for minimally invasive procedures.</p>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Diagnostics</h3>
+                    <p>Fully equipped laboratory and imaging center with MRI, CT scan, X-ray, and blood work services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="section doctors-section" id="doctors">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-badge">Medical Team</span>
+                <h2>Our Expert Doctors</h2>
+                <p>Meet our team of highly qualified and experienced medical professionals dedicated to your health.</p>
+            </div>
+            <div class="filter-tabs fade-up" id="doctorFilters">
+                <button type="button" class="filter-tab active" data-filter="all">All Doctors</button>
+                <button type="button" class="filter-tab" data-filter="general">General Physician</button>
+                <button type="button" class="filter-tab" data-filter="cardio">Cardiologist</button>
+                <button type="button" class="filter-tab" data-filter="neuro">Neurologist</button>
+                <button type="button" class="filter-tab" data-filter="derma">Dermatologist</button>
+                <button type="button" class="filter-tab" data-filter="ortho">Orthopedic</button>
+                <button type="button" class="filter-tab" data-filter="pedia">Pediatrician</button>
+                <button type="button" class="filter-tab" data-filter="dentist">Dentist</button>
+                <button type="button" class="filter-tab" data-filter="surgeon">Surgeon</button>
+            </div>
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Doctors will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nurses Section -->
+    <section class="section nurses-section" id="nurses">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-badge">Our Team</span>
+                <h2>Medical Staff &amp; Nurses</h2>
+                <p>Our dedicated nursing staff provides compassionate care around the clock.</p>
+            </div>
+            <div class="nurses-grid" id="nursesGrid">
+                <!-- Nurses will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Disease Information Section -->
+    <section class="section disease-section" id="diseases">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-badge">Health Education</span>
+                <h2>Health Knowledge Center</h2>
+                <p>Learn about common health conditions and when to seek medical attention.</p>
+            </div>
+            <div class="disease-disclaimer fade-up">
+                <div class="disclaimer-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="disclaimer-text">
+                    <h4>Educational Purpose Only</h4>
+                    <p>The information provided here is for educational purposes only and should not be used for self-diagnosis. Always consult a qualified healthcare professional for medical advice.</p>
+                </div>
+            </div>
+            <div class="disease-grid" id="diseaseGrid">
+                <!-- Diseases will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Doctor Finder -->
+    <section class="section finder-section" id="finder">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-badge">Smart Assistant</span>
+                <h2>Smart Doctor Finder</h2>
+                <p>Describe your symptoms and we'll help you find the right specialist.</p>
+            </div>
+            <div class="finder-container fade-up">
+                <div class="finder-step">
+                    <div class="finder-step-title">
+                        <span class="step-number">1</span>
+                        Select Your Symptoms
+                    </div>
+                    <div class="symptoms-grid" id="symptomsGrid">
+                        <button type="button" class="symptom-chip" data-symptom="fever">
+                            <i class="fas fa-thermometer-half"></i> Fever
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="headache">
+                            <i class="fas fa-head-side-virus"></i> Headache
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="chest-pain">
+                            <i class="fas fa-heart"></i> Chest Pain
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="skin">
+                            <i class="fas fa-hand-sparkles"></i> Skin Issues
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="bone-pain">
+                            <i class="fas fa-bone"></i> Bone/Joint Pain
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="stomach">
+                            <i class="fas fa-stomach"></i> Stomach Issues
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="breathing">
+                            <i class="fas fa-lungs"></i> Breathing Problems
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="eye">
+                            <i class="fas fa-eye"></i> Eye Problems
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="dental">
+                            <i class="fas fa-tooth"></i> Dental Issues
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="children">
+                            <i class="fas fa-child"></i> Child Health
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="fatigue">
+                            <i class="fas fa-battery-quarter"></i> Fatigue
+                        </button>
+                        <button type="button" class="symptom-chip" data-symptom="cold">
+                            <i class="fas fa-snowflake"></i> Cold &amp; Cough
+                        </button>
+                    </div>
+                </div>
+                <button type="button" class="finder-find-btn" id="findDoctorBtn">
+                    <i class="fas fa-search"></i>
+                    Find Specialist Doctor
+                </button>
+                <div class="finder-results" id="finderResults">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Map Section Removed per user request -->
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-badge">Get In Touch</span>
+                <h2>Contact &amp; Emergency</h2>
+                <p>Reach out to us for appointments, inquiries, or immediate assistance.</p>
+            </div>
+            <div class="contact-container fade-up">
+                <div class="contact-info">
+                    <div class="emergency-banner">
+                        <div class="emergency-content">
+                            <span class="emergency-badge">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                24/7 Emergency
+                            </span>
+                            <h2>Emergency Helpline</h2>
+                            <p>For life-threatening emergencies, call immediately</p>
+                            <div class="emergency-number">
+                                <i class="fas fa-phone-alt"></i>
+                                +91 9157399258
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Hospital Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h4>Address</h4>
+                            <p>123 Healthcare Boulevard, Medical District, Mumbai 400001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h4>Phone</h4>
+                            <p>+91 9157399258</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h4>Email</h4>
+                            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="375e595158775b5e5152545645525f5844475e43565b195e59">[email&#160;protected]</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h4>Visiting Hours</h4>
+                            <p>Mon-Sat: 8:00 AM - 8:00 PM | Sun: 10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Write your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>
+                        <i class="fas fa-hospital" style="color: var(--primary-blue-light);"></i>
+                        LifeCare Hospital
+                    </h3>
+                    <p>LifeCare Hospital is a leading healthcare institution dedicated to providing exceptional medical care with compassion and excellence. Our smart hospital information system helps you navigate your healthcare journey with ease.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#doctors">Our Doctors</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#diseases">Health Info</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">Cardiology</a></li>
+                        <li><a href="#">Neurology</a></li>
+                        <li><a href="#">Orthopedics</a></li>
+                        <li><a href="#">Diagnostics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone-alt"></i> +91 9157399258</li>
+                        <li><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="adc4c3cbc2edc1c4cbc8ceccdfc883cec2c0">[email&#160;protected]</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-credits">
+                    Developed by: <strong>Mahir Tajbhai</strong> | LifeCare Hospital Demo Project
+                </div>
+                <div class="footer-disclaimer">
+                    This is a demo website for educational purposes only. Not for real medical diagnosis or emergency treatment.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Doctor Modal -->
+    <div class="modal-overlay" id="doctorModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-avatar" id="modalAvatar">DR</div>
+                <h2 id="modalName">Doctor Name</h2>
+                <p id="modalSpecialty">Specialty</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-item">
+                    <div class="modal-info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="modal-info-text">
+                        <h4>Experience</h4>
+                        <p id="modalExperience">10+ years</p>
+                    </div>
+                </div>
+                <div class="modal-info-item">
+                    <div class="modal-info-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="modal-info-text">
+                        <h4>Availability</h4>
+                        <p id="modalAvailability">Mon-Sat, 9AM-5PM</p>
+                    </div>
+                </div>
+                <div class="modal-info-item">
+                    <div class="modal-info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="modal-info-text">
+                        <h4>Direct Contact</h4>
+                        <p id="modalContact">+91 9876543210</p>
+                    </div>
+                </div>
+                <div class="modal-info-item">
+                    <div class="modal-info-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="modal-info-text">
+                        <h4>Education</h4>
+                        <p id="modalEducation">MD, PhD - Medical University</p>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="modal-close" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button type="button" class="chatbot-trigger" id="chatbotTrigger" aria-label="Open chat assistant">
+        <i class="fas fa-comment-medical"></i>
+    </button>
+    <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat assistant">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h4>LifeCare Assistant</h4>
+                    <p>Online - Ready to help</p>
+                </div>
+            </div>
+            <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Close chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
+            <div class="message bot">
+                Namaste! I'm your LifeCare Assistant. How can I help you today? You can ask me about:
+                <br>- Doctor specialties
+                <br>- Hospital timings
+                <br>- Emergency numbers
+                <br>- Finding specialists
+                <br>- Location information
+            </div>
+        </div>
+        <div class="chatbot-quick">
+            <button type="button" class="quick-btn" data-question="emergency">Emergency?</button>
+            <button type="button" class="quick-btn" data-question="timing">Hospital timing?</button>
+            <button type="button" class="quick-btn" data-question="doctors">Find a doctor</button>
+            <button type="button" class="quick-btn" data-question="icu">Where is ICU?</button>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your question..." aria-label="Type your question">
+            <button type="button" class="chatbot-send" id="chatSend" aria-label="Send message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Data - Indian Doctor Names with UNIQUE contact numbers
+        const doctors = [
+            { id: 1, name: "Dr. Rajesh Kumar", specialty: "general", specialtyName: "General Physician", experience: "18 years", availability: "Mon-Sat, 9AM-5PM", contact: "+91 9876543210", education: "MBBS, MD - AIIMS Delhi", color: "#0066CC" },
+            { id: 2, name: "Dr. Amit Sharma", specialty: "cardio", specialtyName: "Cardiologist", experience: "20 years", availability: "Mon-Wed, 10AM-4PM", contact: "+91 9876543211", education: "MBBS, DM Cardiology - PGIMER", color: "#E74C3C" },
+            { id: 3, name: "Dr. Priya Patel", specialty: "neuro", specialtyName: "Neurologist", experience: "15 years", availability: "Tue-Thu, 9AM-3PM", contact: "+91 9876543212", education: "MBBS, MD, DM Neurology - NIMHANS", color: "#9B59B6" },
+            { id: 4, name: "Dr. Vikram Singh", specialty: "derma", specialtyName: "Dermatologist", experience: "12 years", availability: "Mon-Fri, 11AM-6PM", contact: "+91 9876543213", education: "MBBS, MD Dermatology - CMC Vellore", color: "#F39C12" },
+            { id: 5, name: "Dr. Sunita Gupta", specialty: "ortho", specialtyName: "Orthopedic", experience: "16 years", availability: "Wed-Sat, 8AM-4PM", contact: "+91 9876543214", education: "MBBS, MS Ortho - AFMC", color: "#3498DB" },
+            { id: 6, name: "Dr. Arun Mehta", specialty: "pedia", specialtyName: "Pediatrician", experience: "14 years", availability: "Mon-Sat, 9AM-5PM", contact: "+91 9876543215", education: "MBBS, MD Pediatrics - KEM Mumbai", color: "#1ABC9C" },
+            { id: 7, name: "Dr. Neha Kapoor", specialty: "dentist", specialtyName: "Dentist", experience: "10 years", availability: "Tue-Sat, 10AM-6PM", contact: "+91 9876543216", education: "BDS, MDS - Manipal", color: "#2ECC71" },
+            { id: 8, name: "Dr. Suresh Reddy", specialty: "surgeon", specialtyName: "General Surgeon", experience: "22 years", availability: "Mon-Fri, 7AM-3PM", contact: "+91 9876543217", education: "MBBS, MS Surgery, MCh - GSVM Kanpur", color: "#E91E63" },
+            { id: 9, name: "Dr. Kavita Joshi", specialty: "general", specialtyName: "General Physician", experience: "11 years", availability: "Mon-Thu, 8AM-4PM", contact: "+91 9876543218", education: "MBBS, MD - Grant Medical College", color: "#0066CC" },
+            { id: 10, name: "Dr. Deepak Iyer", specialty: "cardio", specialtyName: "Cardiologist", experience: "18 years", availability: "Thu-Sat, 9AM-5PM", contact: "+91 9876543219", education: "MBBS, DM - SJICR Bangalore", color: "#E74C3C" },
+            { id: 11, name: "Dr. Anjali Verma", specialty: "neuro", specialtyName: "Neurologist", experience: "9 years", availability: "Mon-Wed, 10AM-4PM", contact: "+91 9876543220", education: "MBBS, MD, DM - SGP Mumbai", color: "#9B59B6" },
+            { id: 12, name: "Dr. Mohit Chandra", specialty: "ortho", specialtyName: "Orthopedic", experience: "13 years", availability: "Tue-Sat, 9AM-5PM", contact: "+91 9876543221", education: "MBBS, MS Ortho - VMMC Delhi", color: "#3498DB" }
+        ];
+
+        // Indian Nurse Names
+        const nurses = [
+            { name: "Lakshmi Devi", department: "Emergency", shift: "morning", shiftTime: "6AM - 2PM", experience: "8 years", color: "#0066CC" },
+            { name: "Radha Krishnan", department: "ICU", shift: "night", shiftTime: "10PM - 6AM", experience: "12 years", color: "#9B59B6" },
+            { name: "Kamala Nair", department: "Pediatrics", shift: "evening", shiftTime: "2PM - 10PM", experience: "6 years", color: "#1ABC9C" },
+            { name: "Sarojini Rao", department: "Surgery", shift: "morning", shiftTime: "6AM - 2PM", experience: "10 years", color: "#E74C3C" },
+            { name: "Geeta Sharma", department: "Cardiology", shift: "evening", shiftTime: "2PM - 10PM", experience: "7 years", color: "#3498DB" },
+            { name: "Usha Kumari", department: "General Ward", shift: "night", shiftTime: "10PM - 6AM", experience: "5 years", color: "#2ECC71" },
+            { name: "Rashmi Patel", department: "Neurology", shift: "morning", shiftTime: "6AM - 2PM", experience: "9 years", color: "#F39C12" },
+            { name: "Anita Desai", department: "Pharmacy", shift: "evening", shiftTime: "2PM - 10PM", experience: "4 years", color: "#E91E63" }
+        ];
+
+        const diseases = [
+            {
+                name: "Fever",
+                icon: "fa-thermometer-half",
+                symptoms: "High body temperature (above 100.4 F), chills, sweating, headache, muscle aches, weakness, dehydration.",
+                precautions: "Rest well, stay hydrated, use cold compress, take fever-reducing medicine, monitor temperature regularly.",
+                whenToVisit: "If fever exceeds 103 F for more than 3 days, or accompanied by severe headache, rash, or confusion."
+            },
+            {
+                name: "Diabetes",
+                icon: "fa-tint",
+                symptoms: "Increased thirst, frequent urination, extreme hunger, unexplained weight loss, fatigue, blurred vision, slow healing.",
+                precautions: "Maintain healthy diet, exercise regularly, monitor blood sugar, take medications as prescribed, avoid sugar.",
+                whenToVisit: "If you experience extreme thirst, blurry vision, or unexplained weight loss. Regular checkups essential."
+            },
+            {
+                name: "Blood Pressure",
+                icon: "fa-heart",
+                symptoms: "Headaches, shortness of breath, nosebleeds, dizziness, chest pain, visual changes, blood in urine.",
+                precautions: "Reduce salt intake, exercise regularly, maintain healthy weight, manage stress, limit alcohol.",
+                whenToVisit: "If BP readings are consistently above 140/90 or below 90/60. Seek immediate care for severe symptoms."
+            },
+            {
+                name: "Cold & Cough",
+                icon: "fa-snowflake",
+                symptoms: "Runny nose, sneezing, sore throat, cough, mild fever, body aches, fatigue.",
+                precautions: "Rest, stay warm, drink warm fluids, use humidifier, take OTC cold medicine, cover when coughing.",
+                whenToVisit: "If symptoms last more than 10 days, high fever, difficulty breathing, or coughing up green mucus."
+            },
+            {
+                name: "Headache",
+                icon: "fa-brain",
+                symptoms: "Pain in head region, sensitivity to light/sound, nausea, vision changes, difficulty concentrating.",
+                precautions: "Rest in dark room, apply cold pack, stay hydrated, manage stress, maintain regular sleep schedule.",
+                whenToVisit: "For sudden severe headache, headache with fever/confusion, or recurring headaches affecting daily life."
+            }
+        ];
+
+        const symptomMapping = {
+            fever: { specialty: "General Physician", icon: "fa-thermometer-half" },
+            headache: { specialty: "Neurologist", icon: "fa-brain" },
+            "chest-pain": { specialty: "Cardiologist", icon: "fa-heart" },
+            skin: { specialty: "Dermatologist", icon: "fa-hand-sparkles" },
+            "bone-pain": { specialty: "Orthopedic", icon: "fa-bone" },
+            stomach: { specialty: "General Physician", icon: "fa-stomach" },
+            breathing: { specialty: "Pulmonologist", icon: "fa-lungs" },
+            eye: { specialty: "Ophthalmologist", icon: "fa-eye" },
+            dental: { specialty: "Dentist", icon: "fa-tooth" },
+            children: { specialty: "Pediatrician", icon: "fa-child" },
+            fatigue: { specialty: "General Physician", icon: "fa-battery-quarter" },
+            cold: { specialty: "General Physician", icon: "fa-snowflake" }
+        };
+
+        const chatbotResponses = {
+            emergency: "For emergencies, call our 24/7 helpline: +91 9157399258. Our emergency room is available 24/7 at the main entrance.",
+            timing: "Our hospital hours are:\n- Monday-Saturday: 8:00 AM - 8:00 PM\n- Sunday: 10:00 AM - 6:00 PM\n- Emergency: 24/7",
+            doctors: "We have specialists in:\n- General Physicians\n- Cardiologists\n- Neurologists\n- Dermatologists\n- Orthopedics\n- Pediatricians\n- Dentists\n- Surgeons\n\nUse our Smart Doctor Finder to find the right specialist!",
+            icu: "The ICU (Intensive Care Unit) is located on the Ground Floor, East Wing. Click on the ICU marker on our Hospital Map for more details.",
+            pharmacy: "Our Pharmacy is located near OPD on the Ground Floor. Open Mon-Sat: 8AM-10PM, Sun: 9AM-6PM.",
+            appointment: "To book an appointment, you can:\n1. Call +91 9157399258\n2. Visit our reception\n3. Use our Smart Doctor Finder",
+            location: "LifeCare Hospital is located at:\n123 Healthcare Boulevard\nMedical District\nMumbai 400001",
+            default: "Main aapki madad ke liye yahan hoon! Aap puchh sakte hain:\n- Hamare doctors aur services\n- Hospital timings\n- Emergency contacts\n- Finding specialists\n- Location information\n\nNiche quick button click karein ya apna sawal likhein!"
+        };
+
+        // Render Doctors
+        function renderDoctors(filter = 'all') {
+            const grid = document.getElementById('doctorsGrid');
+            const filteredDoctors = filter === 'all' ? doctors : doctors.filter(d => d.specialty === filter);
+            
+            grid.innerHTML = filteredDoctors.map(doc => `
+                <div class="doctor-card fade-up visible" data-specialty="${doc.specialty}">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, ${doc.color}, ${doc.color}dd);">
+                        ${doc.name.split(' ').slice(1).map(n => n[0]).join('')}
+                    </div>
+                    <h3>${doc.name}</h3>
+                    <p class="doctor-specialty">${doc.specialtyName}</p>
+                    <div class="doctor-info">
+                        <div class="doctor-info-item">
+                            <i class="fas fa-clock"></i>
+                            ${doc.availability}
+                        </div>
+                        <div class="doctor-info-item">
+                            <i class="fas fa-briefcase"></i>
+                            ${doc.experience}
+                        </div>
+                    </div>
+                    <button type="button" class="doctor-btn" onclick="openModal(${doc.id})">View Profile</button>
+                </div>
+            `).join('');
+        }
+
+        // Render Nurses
+        function renderNurses() {
+            const grid = document.getElementById('nursesGrid');
+            grid.innerHTML = nurses.map(nurse => `
+                <div class="nurse-card fade-up visible">
+                    <div class="nurse-avatar" style="background: linear-gradient(135deg, ${nurse.color}, ${nurse.color}cc);">
+                        ${nurse.name.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <h3>${nurse.name}</h3>
+                    <p class="nurse-dept">${nurse.department}</p>
+                    <div class="nurse-info">
+                        <span class="shift-badge shift-${nurse.shift}">
+                            ${nurse.shift.charAt(0).toUpperCase() + nurse.shift.slice(1)} Shift
+                        </span>
+                        <span>${nurse.shiftTime}</span>
+                        <span>${nurse.experience} experience</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Diseases
+        function renderDiseases() {
+            const grid = document.getElementById('diseaseGrid');
+            grid.innerHTML = diseases.map((disease, index) => `
+                <div class="disease-card fade-up visible" data-index="${index}">
+                    <div class="disease-header" onclick="toggleDisease(${index})">
+                        <div class="disease-title">
+                            <div class="disease-icon">
+                                <i class="fas ${disease.icon}"></i>
+                            </div>
+                            <h3>${disease.name}</h3>
+                        </div>
+                        <div class="disease-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="disease-content">
+                        <div class="disease-body">
+                            <div class="disease-section-title">Symptoms</div>
+                            <p class="disease-section-content">${disease.symptoms}</p>
+                            <div class="disease-section-title">Basic Precautions</div>
+                            <p class="disease-section-content">${disease.precautions}</p>
+                            <div class="disease-section-title">When to Visit a Doctor</div>
+                            <p class="disease-section-content">${disease.whenToVisit}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Disease Accordion
+        function toggleDisease(index) {
+            const cards = document.querySelectorAll('.disease-card');
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.toggle('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+
+        // Doctor Filters
+        document.getElementById('doctorFilters').addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-tab')) {
+                document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+                e.target.classList.add('active');
+                renderDoctors(e.target.dataset.filter);
+            }
+        });
+
+        // Modal Functions
+        function openModal(doctorId) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            if (!doctor) return;
+
+            document.getElementById('modalAvatar').textContent = doctor.name.split(' ').slice(1).map(n => n[0]).join('');
+            document.getElementById('modalAvatar').style.background = `linear-gradient(135deg, ${doctor.color}, ${doctor.color}cc)`;
+            document.getElementById('modalName').textContent = doctor.name;
+            document.getElementById('modalSpecialty').textContent = doctor.specialtyName;
+            document.getElementById('modalExperience').textContent = doctor.experience;
+            document.getElementById('modalAvailability').textContent = doctor.availability;
+            document.getElementById('modalContact').textContent = doctor.contact;
+            document.getElementById('modalEducation').textContent = doctor.education;
+
+            document.getElementById('doctorModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('doctorModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('doctorModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('doctorModal')) {
+                closeModal();
+            }
+        });
+
+        // Smart Doctor Finder
+        let selectedSymptoms = [];
+
+        document.getElementById('symptomsGrid').addEventListener('click', (e) => {
+            const chip = e.target.closest('.symptom-chip');
+            if (!chip) return;
+
+            const symptom = chip.dataset.symptom;
+            chip.classList.toggle('selected');
+
+            if (selectedSymptoms.includes(symptom)) {
+                selectedSymptoms = selectedSymptoms.filter(s => s !== symptom);
+            } else {
+                selectedSymptoms.push(symptom);
+            }
+        });
+
+        document.getElementById('findDoctorBtn').addEventListener('click', () => {
+            if (selectedSymptoms.length === 0) {
+                alert('Please select at least one symptom');
+                return;
+            }
+
+            const resultsContainer = document.getElementById('finderResults');
+            const specialtyCounts = {};
+
+            selectedSymptoms.forEach(symptom => {
+                const mapping = symptomMapping[symptom];
+                if (mapping) {
+                    specialtyCounts[mapping.specialty] = (specialtyCounts[mapping.specialty] || 0) + 1;
+                }
+            });
+
+            const topSpecialty = Object.entries(specialtyCounts).sort((a, b) => b[1] - a[1])[0][0];
+            const matchingDoctors = doctors.filter(d => d.specialtyName === topSpecialty);
+            const displayDoctors = matchingDoctors.slice(0, 4);
+
+            resultsContainer.innerHTML = `
+                <div class="result-specialist">
+                    <h3><i class="fas fa-user-md"></i> ${topSpecialty}</h3>
+                    <p>Recommended specialist based on your symptoms</p>
+                </div>
+                <h4 style="margin-bottom: 16px; color: var(--text-secondary);">Available Doctors:</h4>
+                <div class="recommended-doctors">
+                    ${displayDoctors.map(doc => `
+                        <div class="recommended-doctor">
+                            <div class="rec-avatar" style="background: ${doc.color};">
+                                ${doc.name.split(' ').slice(1).map(n => n[0]).join('')}
+                            </div>
+                            <div class="rec-info">
+                                <h4>${doc.name}</h4>
+                                <p>${doc.specialtyName} - ${doc.experience}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <p style="margin-top: 20px; font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                    <i class="fas fa-info-circle"></i> This is a recommendation based on your symptoms. Please consult with the doctor for proper diagnosis.
+                </p>
+            `;
+            resultsContainer.classList.add('active');
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Chatbot
+        const chatbotTrigger = document.getElementById('chatbotTrigger');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatbotMessages');
+
+        chatbotTrigger.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.innerHTML = text.replace(/\n/g, '<br>');
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleQuestion(question) {
+            const response = chatbotResponses[question] || chatbotResponses.default;
+            addMessage(response);
+        }
+
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                addMessage(btn.textContent, true);
+                handleQuestion(btn.dataset.question);
+            });
+        });
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, true);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const lowerText = text.toLowerCase();
+                let response = chatbotResponses.default;
+
+                if (lowerText.includes('emergency') || lowerText.includes('urgent')) {
+                    response = chatbotResponses.emergency;
+                } else if (lowerText.includes('time') || lowerText.includes('hour') || lowerText.includes('open')) {
+                    response = chatbotResponses.timing;
+                } else if (lowerText.includes('doctor') || lowerText.includes('specialist')) {
+                    response = chatbotResponses.doctors;
+                } else if (lowerText.includes('icu')) {
+                    response = chatbotResponses.icu;
+                } else if (lowerText.includes('pharmacy') || lowerText.includes('medicine')) {
+                    response = chatbotResponses.pharmacy;
+                } else if (lowerText.includes('appointment') || lowerText.includes('book')) {
+                    response = chatbotResponses.appointment;
+                } else if (lowerText.includes('location') || lowerText.includes('address') || lowerText.includes('where')) {
+                    response = chatbotResponses.location;
+                }
+
+                addMessage(response);
+            }, 500);
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Mobile Navigation
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileNavClose.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Initialize
+        renderDoctors();
+        renderNurses();
+        renderDiseases();
+    </script>
+</body>
+</html>
